@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "zones": {
+      "lab-sales": false,
+      "lab-legacy-relay": true,
+      "lab-new-relay": true,
+      "lab-orders": false,
+      "lab-guest": false,
+      "lab-admin": false
+    },
+    "dependencies": {
+      "lab-relay-ready": "down"
+    },
+    "rules": [
+      {
+        "id": "lab-sales-to-legacy",
+        "source": "lab-sales",
+        "destination": "lab-legacy-relay",
+        "class": "lab-orders-api",
+        "requires": []
+      },
+      {
+        "id": "lab-legacy-to-orders",
+        "source": "lab-legacy-relay",
+        "destination": "lab-orders",
+        "class": "lab-orders-api",
+        "requires": []
+      }
+    ]
+  },
+  "candidate": {
+    "zones": {
+      "lab-sales": false,
+      "lab-legacy-relay": true,
+      "lab-new-relay": true,
+      "lab-orders": false,
+      "lab-guest": false,
+      "lab-admin": false
+    },
+    "dependencies": {
+      "lab-relay-ready": "up"
+    },
+    "rules": [
+      {
+        "id": "lab-sales-to-new",
+        "source": "lab-sales",
+        "destination": "lab-new-relay",
+        "class": "lab-orders-api",
+        "requires": []
+      },
+      {
+        "id": "lab-new-to-orders",
+        "source": "lab-new-relay",
+        "destination": "lab-orders",
+        "class": "lab-orders-api",
+        "requires": [
+          "lab-relay-ready"
+        ]
+      }
+    ]
+  },
+  "flows": [
+    {
+      "id": "lab-ordering",
+      "source": "lab-sales",
+      "destination": "lab-orders",
+      "class": "lab-orders-api",
+      "expectation": "required"
+    },
+    {
+      "id": "lab-guest-isolation",
+      "source": "lab-guest",
+      "destination": "lab-admin",
+      "class": "lab-admin-console",
+      "expectation": "isolated"
+    }
+  ]
+}
