@@ -2,6 +2,10 @@
 
 Review a proposed maintenance change **offline**, before it reaches a real network. Compare baseline and candidate fictional zone models, rehearse named business flows, and block changes that would lose a required flow or break an isolation constraint.
 
+## Operational local intake
+
+The newer `intake.py` command receives bounded JSON Lines proposals from an actual local producer, evaluates a pinned set of invariants, and saves each decision with a versioned approved model. See [Local CI intake](INTAKE.md) for the live stdin workflow. This never deploys a network change.
+
 ## Run the demos
 
 Python 3.10 or newer, standard library only. Use `py -3` on Windows if needed.
