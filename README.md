@@ -1,5 +1,7 @@
 # Network Change Rehearsal
 
+**Online verification:** [GitHub Actions](https://github.com/KALAISELVISENTHILKUMAR/network-change-rehearsal/actions/runs/48584854884) compares reviewed model decisions without contacting a network. It runs on trusted pushes to `main`; it does not deploy a production service.
+
 Review a proposed maintenance change **offline**, before it reaches a real network. Compare baseline and candidate fictional zone models, rehearse named business flows, and block changes that would lose a required flow or break an isolation constraint.
 
 ## Operational local intake
